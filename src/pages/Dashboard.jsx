@@ -1,6 +1,9 @@
 import {useState} from "react";
 import {useJobs} from "../context/JobContext";
 import JobCard from "../components/JobCard";
+import {Link} from "react-router-dom";
+import {PlusSquareIcon , FileBracesCorner} from "lucide-react";
+import StatusCounters from "../components/StatusCounters";
 
 export default function Dashboard() {
     const {jobs} = useJobs();
@@ -20,10 +23,17 @@ export default function Dashboard() {
     });
 
     return (
-        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60%  to-purple-300 dark:from-black dark:to-purple-950">
+        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60%  to-purple-300 dark:from-black dark:to-purple-950 transition-colors duration-300">
+            <div className="md:flex md:justify-between md:items-center mb-6 pb-6">
+                <h1 className="text-3xl font-bold dark:text-white pb-5 md:pb-0">Dashboard</h1>
 
-            <h1 className="text-3xl font-bold mb-6 pb-6 md:pb-0 dark:text-white">Dashboard</h1>
-
+                <div className="flex items-center gap-4">
+                    <button className="text-white bg-purple-700 rounded-xl px-3 py-2 hover:bg-purple-400 hover:text-purple-950 dark:hover:bg-purple-900 dark:hover:text-purple-300 transition-colors duration-300">
+                        <Link className="flex justify-between gap-2" to="/add">Add Job <PlusSquareIcon/></Link>
+                    </button>
+                    <div className="text-white bg-green-600 rounded-xl px-3 py-2 hover:bg-green-300 hover:text-green-900 dark:hover:bg-green-900 dark:hover:text-green-300 transition-colors duration-300"><Link className="flex justify-between gap-2" to="/settings">Export/Import Jobs<FileBracesCorner/></Link></div>
+                </div>
+            </div>
             {/* Search + Filter Row */}
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 pb-6">
 
@@ -49,6 +59,7 @@ export default function Dashboard() {
                     <option value="Rejected">Rejected</option>
                 </select>
             </div>
+            <div className="pb-6"><StatusCounters jobs={jobs} /></div>
 
             {/* Jobs List */}
             <div className="grid gap-4 md:grid-cols-3">

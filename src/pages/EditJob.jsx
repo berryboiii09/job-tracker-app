@@ -1,10 +1,12 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useJobs } from "../context/JobContext";
 import { useState } from "react";
+import { useAlert } from "../components/Alerts.jsx";
 
 export default function EditJob() {
     const { id } = useParams();
     const { jobs, dispatch } = useJobs();
+    const { showAlert } = useAlert();
     const navigate = useNavigate();
 
     const job = jobs.find(j => j.id === Number(id));
@@ -31,12 +33,12 @@ export default function EditJob() {
                 ...form,
             },
         });
-
+        showAlert("Job updated successfully!", "success");
         navigate(`/job/${job.id}`);
     };
 
     return (
-        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60% to-purple-300 dark:from-black dark:to-purple-950 flex flex-col justify-center items-center">
+        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60% to-purple-300 dark:from-black dark:to-purple-950 flex flex-col justify-center items-center transition-colors duration-300">
             <div className="border bg-white border-gray-300 dark:bg-slate-950/80 dark:border-purple-900 rounded-3xl shadow-xl p-8 pb-0 w-full md:w-1/2">
 
                 <h1 className="text-3xl font-bold text-center mb-6 dark:text-white">
@@ -93,10 +95,10 @@ export default function EditJob() {
                         dark:bg-slate-900 dark:text-white dark:border-purple-900 rounded-3xl"
                     >
                         <option value="">Select Status</option>
-                        <option value="Applied">Applied</option>
-                        <option value="Interviewing">Interviewing</option>
-                        <option value="Offer">Offer</option>
-                        <option value="Rejected">Rejected</option>
+                        <option value="Applied 📩">Applied</option>
+                        <option value="Interviewing 💬">Interviewing</option>
+                        <option value="Offer 📫">Offer</option>
+                        <option value="Rejected ❌">Rejected</option>
                     </select>
 
                     {/* Description */}

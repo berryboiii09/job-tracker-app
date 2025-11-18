@@ -1,9 +1,11 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useJobs } from "../context/JobContext";
+import  {useAlert} from "../components/Alerts.jsx";
 
 export default function JobDetails() {
     const { id } = useParams();
     const { jobs, dispatch } = useJobs();
+    const { showAlert } = useAlert();
     const navigate = useNavigate();
 
     const job = jobs.find(j => j.id === Number(id));
@@ -15,11 +17,12 @@ export default function JobDetails() {
         if (!confirmed) return;
 
         dispatch({ type: "DELETE_JOB", payload: job.id });
+        showAlert("Job deleted!", "error");
         navigate("/");
     };
 
     return (
-        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60% to-purple-300 dark:from-black dark:to-purple-950 flex flex-col justify-center items-center">
+        <div className="p-8 min-h-screen bg-linear-to-t bg-cover from-white from-60% to-purple-300 dark:from-black dark:to-purple-950 flex flex-col justify-center items-center transition-colors duration-300">
             <div className="border bg-white border-gray-300 dark:bg-slate-950/80 dark:backdrop-blur dark:text-white dark:border-purple-900 rounded-3xl shadow-xl p-8 w-full md:w-1/2">
                 <h1 className="text-3xl dark:text-white font-bold mb-4 text-center">Job Details</h1>
 

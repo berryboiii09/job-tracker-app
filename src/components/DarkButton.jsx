@@ -4,7 +4,6 @@ import { Sun, Moon} from 'lucide-react'
 export default function DarkModeButton() {
     const [isDark, setIsDark] = useState(false);
 
-    // Initialize theme on mount
     useEffect(() => {
         const savedTheme = localStorage.getItem('theme');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
