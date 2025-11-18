@@ -6,6 +6,7 @@ const initialState = {
     jobs: []
 };
 
+// Update Jobs
 function jobReducer(state, action) {
     switch (action.type) {
         case "ADD_JOB":
@@ -34,7 +35,7 @@ function jobReducer(state, action) {
     }
 }
 
-// initializer: read persisted jobs once
+// Initial job list from localStorage
 function init() {
     try {
         const stored = localStorage.getItem("jobs");
@@ -48,10 +49,10 @@ function init() {
 }
 
 export function JobProvider({ children }) {
-    // use initializer pattern so state starts with persisted data
+
     const [state, dispatch] = useReducer(jobReducer, undefined, init);
 
-    // Persist to localStorage whenever jobs change
+    // Add new jobs to current localStorage
     useEffect(() => {
         try {
             localStorage.setItem("jobs", JSON.stringify(state.jobs));
