@@ -53,10 +53,10 @@ export default function Dashboard() {
                     className="p-2.5 border border-gray-300 bg-white dark:bg-slate-950 dark:text-white dark:border-purple-900 rounded-3xl shadow-sm focus:ring-2 focus:ring-purple-400"
                 >
                     <option value="">All Statues</option>
-                    <option value="Applied">Applied</option>
-                    <option value="Interviewing">Interviewing</option>
-                    <option value="Offer">Offer</option>
-                    <option value="Rejected">Rejected</option>
+                    <option value="Applied 📩">Applied</option>
+                    <option value="Interviewing 💬">Interviewing</option>
+                    <option value="Offer 📫">Offer</option>
+                    <option value="Rejected ❌">Rejected</option>
                 </select>
             </div>
             <div className="pb-6"><StatusCounters jobs={jobs} /></div>
